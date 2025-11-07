@@ -1,0 +1,353 @@
+# kivy language file for Deadline
+
+<ThemedButton@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0,0,0,0
+    color: (1, 1, 1, 1)
+    size_hint_y: None
+    height: dp(40)
+    canvas.before:
+        Color:
+            rgba: (0.941, 0.894, 0.569, 1)  # #F0E491
+        RoundedRectangle:
+            radius: [12,]
+            pos: self.pos
+            size: self.size
+
+<DangerButton@ThemedButton>:
+    canvas.before:
+        Color:
+            rgba: (0.733, 0.784, 0.388, 1)  # #BBC863
+        RoundedRectangle:
+            radius: [12,]
+            pos: self.pos
+            size: self.size
+
+<TaskRow@BoxLayout>:
+    orientation: "vertical"
+    padding: dp(10)
+    spacing: dp(6)
+    task_id: 0
+    title: ""
+    details: ""
+    due: ""
+    remaining: ""
+    done: False
+    course: ""
+    assignment_type: ""
+    predicted_label: ""
+    time_spent_label: ""
+    difficulty_label: ""
+    canvas.before:
+        Color:
+            rgba: (0.396, 0.549, 0.345, 1)  # #658C58 card background
+        RoundedRectangle:
+            radius: [10,]
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        size_hint_y: None
+        height: dp(28)
+        spacing: dp(8)
+        Label:
+            text: root.title
+            bold: True
+            color: (1,1,1,1)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(24)
+            shorten: True
+            shorten_from: 'right'
+        Label:
+            text: ("[DONE]" if root.done else root.remaining)
+            color: (1,1,1,1)
+            halign: "right"
+            valign: "middle"
+            text_size: self.size
+            markup: True
+    Label:
+        text: root.details
+        color: (1,1,1,1)
+        size_hint_y: None
+        height: self.texture_size[1] + dp(6)
+        text_size: self.width, None
+    BoxLayout:
+        size_hint_y: None
+        height: dp(22)
+        spacing: dp(8)
+        Label:
+            text: root.course
+            color: (1,1,1,0.9)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+        Label:
+            text: root.assignment_type
+            color: (1,1,1,0.9)
+            halign: "right"
+            valign: "middle"
+            text_size: self.width, None
+    BoxLayout:
+        size_hint_y: None
+        height: dp(22)
+        spacing: dp(8)
+        Label:
+            text: root.predicted_label
+            color: (1,1,1,1)
+            halign: "left"
+            valign: "middle"
+            text_size: self.width, None
+        Label:
+            text: root.time_spent_label
+            color: (1,1,1,1)
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+        Label:
+            text: root.difficulty_label
+            color: (1,1,1,1)
+            halign: "right"
+            valign: "middle"
+            text_size: self.width, None
+    BoxLayout:
+        size_hint_y: None
+        height: dp(32)
+        spacing: dp(6)
+        Label:
+            text: root.due
+            color: (1,1,1,1)
+            halign: "left"
+            valign: "middle"
+            text_size: self.size
+        Widget:
+        ThemedButton:
+            text: "Toggle"
+            size_hint_x: None
+            width: dp(92)
+            on_release: app.toggle_task_from_ui(root.task_id)
+        DangerButton:
+            text: "Delete"
+            size_hint_x: None
+            width: dp(92)
+            on_release: app.remove_task_from_ui(root.task_id)
+
+# Root uses a ScreenManager to add a splash screen
+ScreenManager:
+    id: sm
+    SplashScreen:
+        name: "splash"
+    MainScreen:
+        name: "main"
+
+<SplashScreen@Screen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(12)
+        canvas.before:
+            Color:
+                rgba: (0.192, 0.412, 0.306, 1)  # #31694E background
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Widget:
+        Label:
+            text: "Deadline"
+            font_size: sp(28)
+            bold: True
+            color: (1,1,1,1)
+        Label:
+            text: "Loading..."
+            color: (0.95,0.97,1,1)
+            font_size: sp(16)
+        Widget:
+
+<MainScreen@Screen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(12)
+        spacing: dp(10)
+        canvas.before:
+            Color:
+                rgba: (0.192, 0.412, 0.306, 1)  # #31694E app background
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        BoxLayout:
+            size_hint_y: None
+            height: dp(42)
+            padding: dp(12), 0, 0, 0
+            canvas.before:
+                Color:
+                    rgba: (0.733, 0.784, 0.388, 1)  # #BBC863 top bar
+                RoundedRectangle:
+                    radius: [12,]
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Deadline"
+                font_size: sp(20)
+                bold: True
+                color: (1,1,1,1)
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: dp(6)
+            TextInput:
+                id: title_input
+                hint_text: "Homework title"
+                multiline: False
+                size_hint_y: None
+                height: dp(42)
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            TextInput:
+                id: details_input
+                hint_text: "Details (optional)"
+                size_hint_y: None
+                height: dp(80)
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            TextInput:
+                id: course_input
+                hint_text: "Course (e.g., CS 401)"
+                size_hint_y: None
+                height: dp(42)
+                multiline: False
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            TextInput:
+                id: type_input
+                hint_text: "Assignment type (essay, lab, problem set)"
+                size_hint_y: None
+                height: dp(42)
+                multiline: False
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            TextInput:
+                id: assigned_input
+                hint_text: "Date assigned (YYYY-MM-DD)"
+                size_hint_y: None
+                height: dp(42)
+                multiline: False
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            TextInput:
+                id: difficulty_input
+                text: "3"
+                hint_text: "Difficulty rating (1-5)"
+                size_hint_y: None
+                height: dp(42)
+                multiline: False
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            BoxLayout:
+                size_hint_y: None
+                height: dp(42)
+                spacing: dp(6)
+                TextInput:
+                    id: due_input
+                    hint_text: "Due: YYYY-MM-DD or YYYY-MM-DD HH:MM"
+                    multiline: False
+                    foreground_color: (1,1,1,1)
+                    hint_text_color: (1,1,1,0.7)
+                    background_normal: ""
+                    background_active: ""
+                    background_color: (0.4, 0.6, 0.5, 0.35)
+                    cursor_color: (1,1,1,1)
+                    selection_color: (1,1,1,0.25)
+                    padding: dp(10), dp(8)
+                ThemedButton:
+                    text: "+1d"
+                    size_hint_x: None
+                    width: dp(64)
+                    on_release: app.quick_due_plus_days(1)
+                ThemedButton:
+                    text: "+7d"
+                    size_hint_x: None
+                    width: dp(64)
+                    on_release: app.quick_due_plus_days(7)
+            TextInput:
+                id: time_spent_input
+                hint_text: "Actual hours spent (optional, improve AI)"
+                size_hint_y: None
+                height: dp(42)
+                multiline: False
+                foreground_color: (1,1,1,1)
+                hint_text_color: (1,1,1,0.7)
+                background_normal: ""
+                background_active: ""
+                background_color: (0.4, 0.6, 0.5, 0.35)
+                cursor_color: (1,1,1,1)
+                selection_color: (1,1,1,0.25)
+                padding: dp(10), dp(8)
+            ThemedButton:
+                text: "Add Task"
+                size_hint_y: None
+                height: dp(44)
+                on_release: app.add_task_from_ui()
+            Label:
+                id: prediction_label
+                text: "Predicted effort: —"
+                color: (1,1,1,0.9)
+                size_hint_y: None
+                height: dp(24)
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        RecycleView:
+            id: task_list
+            viewclass: "TaskRow"
+            RecycleBoxLayout:
+                default_size: None, dp(150)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+                padding: dp(0), dp(8), dp(0), dp(12)
+                spacing: dp(10)
+
+
